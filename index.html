@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjay P | Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --surface: rgba(18, 28, 52, 0.55);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --text: #eef4ff;
+      --muted: #a3b2d4;
+      --accent: #4f8ef7;
+      --accent-strong: #7bb2ff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 999px;
+      --container: min(1120px, calc(100% - 2rem));
+      --nav-height: 84px;
+      --transition: 240ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(79, 142, 247, 0.22), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(111, 177, 255, 0.18), transparent 20%),
+        linear-gradient(180deg, #09101f 0%, #0a0f1e 45%, #0d1424 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+      opacity: 0.3;
+      z-index: -2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #91c2ff);
+      box-shadow: 0 0 24px rgba(79, 142, 247, 0.9);
+      z-index: 1200;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1100;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 15, 30, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-inner {
+      width: var(--container);
+      min-height: var(--nav-height);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled .nav-inner {
+      min-height: 68px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--accent-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      padding: 0.7rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 6rem 0;
+      scroll-margin-top: 100px;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .section-heading p {
+      max-width: 560px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 3rem);
+      position: relative;
+      overflow: clip;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--accent-strong);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 0.95;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span,
+    .typewriter-text,
+    .timeline-meta,
+    .card-title-row span,
+    .project-links a,
+    .contact-icon {
+      color: var(--accent-strong);
+    }
+
+    .typewriter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      margin-bottom: 1rem;
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 600;
+      color: var(--text);
+      flex-wrap: wrap;
+    }
+
+    .typewriter-text {
+      white-space: nowrap;
+    }
+
+    .typewriter-cursor {
+      width: 2px;
+      height: 1.4em;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions,
+    .socials,
+    .tag-list,
+    .project-links,
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .button-primary {
+      color: #05101d;
+      background: linear-gradient(135deg, #7cb8ff 0%, var(--accent) 55%, #3a7be7 100%);
+      box-shadow: 0 16px 32px rgba(79, 142, 247, 0.35);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .button:hover,
+    .social-link:hover,
+    .tag:hover,
+    .glass-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .social-link {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 1.1rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .social-link:hover,
+    .tag:hover {
+      border-color: rgba(79, 142, 247, 0.4);
+      box-shadow: 0 0 24px rgba(79, 142, 247, 0.28);
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 440px;
+    }
+
+    .hero-panel::before,
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(24px);
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    .hero-panel::before {
+      width: 220px;
+      height: 220px;
+      top: 12%;
+      right: 8%;
+      background: rgba(79, 142, 247, 0.25);
+    }
+
+    .hero-panel::after {
+      width: 160px;
+      height: 160px;
+      bottom: 10%;
+      left: 10%;
+      background: rgba(123, 178, 255, 0.18);
+    }
+
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      z-index: 1;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(79, 142, 247, 0.28);
+      box-shadow: 0 0 0 1px rgba(79, 142, 247, 0.18), 0 26px 60px rgba(10, 15, 30, 0.6), 0 0 28px rgba(79, 142, 247, 0.16);
+    }
+
+    .hero-card,
+    .content-card,
+    .skill-card,
+    .project-card,
+    .timeline-card,
+    .education-card,
+    .cert-card,
+    .contact-card {
+      padding: 1.5rem;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      gap: 1rem;
+      align-content: end;
+    }
+
+    .hero-stat-grid,
+    .grid-2,
+    .skill-groups,
+    .project-grid,
+    .education-grid,
+    .cert-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hero-stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card,
+    .contact-item {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--accent-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-card span,
+    .content-card p,
+    .content-card li,
+    .skill-card p,
+    .project-card p,
+    .timeline-card p,
+    .education-card p,
+    .cert-card p,
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .grid-2,
+    .education-grid,
+    .cert-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .content-card h3,
+    .project-card h3,
+    .timeline-card h3,
+    .education-card h3,
+    .cert-card h3,
+    .contact-card h3,
+    .skill-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-title-row,
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      padding: 0.62rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 100%;
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(79, 142, 247, 0.35), rgba(255, 255, 255, 0.05));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .project-links {
+      margin-top: auto;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.5rem;
+      padding-left: 1.25rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(79, 142, 247, 0.9), rgba(79, 142, 247, 0.08));
+      box-shadow: 0 0 20px rgba(79, 142, 247, 0.25);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -0.45rem;
+      top: 1.3rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(79, 142, 247, 0.75);
+      border: 3px solid #09101f;
+    }
+
+    .timeline-meta {
+      display: inline-flex;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(79, 142, 247, 0.13);
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .contact-list,
+    .contact-form,
+    .field {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(79, 142, 247, 0.15);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(79, 142, 247, 0.5);
+      box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(79, 142, 247, 0.95), rgba(123, 178, 255, 0.88));
+      color: #08111f;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 16px 32px rgba(79, 142, 247, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 1000;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-inner {
+        align-items: flex-start;
+        padding: 1rem 0;
+        flex-direction: column;
+      }
+
+      .nav-links,
+      .section-heading {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .skill-groups,
+      .project-grid,
+      .education-grid,
+      .cert-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-heading p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --nav-height: 116px;
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand"><span>*</span> Sanjay P</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#certifications">Certifications</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Backend Developer</div>
+          <h1>Sanjay <span>P</span></h1>
+          <div class="typewriter-row">
+            <span>I build as a</span>
+            <span class="typewriter-text" id="typewriter"></span>
+            <span class="typewriter-cursor" aria-hidden="true"></span>
+          </div>
+          <p>Backend-focused Software Developer with 10 months of industry experience building scalable backend systems, REST APIs, Windows Services, and Linux deployments for production-grade enterprise products.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View Projects</a>
+            <a class="button button-secondary" href="#contact">Let's Connect</a>
+          </div>
+          <div class="socials">
+            <a class="social-link" href="mailto:sanjaypalanisamy862@gmail.com" aria-label="Email">@</a>
+            <a class="social-link" href="tel:+919361591749" aria-label="Phone">#</a>
+            <a class="social-link" href="#projects" aria-label="Projects">[]</a>
+            <a class="social-link" href="#contact" aria-label="Contact">></a>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <canvas id="particle-canvas" aria-hidden="true"></canvas>
+          <div class="hero-card glass-card">
+            <div>
+              <span class="eyebrow">Profile Snapshot</span>
+              <h3>Quick Highlights</h3>
+              <p>Focused on backend engineering with experience across API design, microservices, database schema design, Linux deployment, application security, and enterprise integrations.</p>
+            </div>
+            <div class="hero-stat-grid">
+              <div class="stat-card">
+                <strong>10</strong>
+                <span>Months of industry experience</span>
+              </div>
+              <div class="stat-card">
+                <strong>04</strong>
+                <span>Major projects across industry and academics</span>
+              </div>
+              <div class="stat-card">
+                <strong>06+</strong>
+                <span>Backend and systems technologies used in production</span>
+              </div>
+              <div class="stat-card">
+                <strong>05</strong>
+                <span>Professional certifications completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>About</h2>
+          <p>My work sits at the intersection of backend engineering, clean system design, and dependable delivery for real-world products.</p>
+        </div>
+        <div class="grid-2">
+          <article class="content-card glass-card reveal">
+            <h3>Who I Am</h3>
+            <p>I am a Software Developer based in Thanjavur, India, currently working at Sardonyx Technologies. I enjoy building backend services that are practical, secure, and ready for production use. My recent work includes real-time monitoring systems, REST APIs, automation agents, Windows Services, and cloud-ready deployment workflows.</p>
+          </article>
+          <article class="content-card glass-card reveal">
+            <h3>What I Bring</h3>
+            <ul>
+              <li>Strong backend experience with ASP.NET Core, .NET 10, Go, REST APIs, and Windows Services.</li>
+              <li>Hands-on experience in Linux deployment, Docker, Bash scripting, database schema design, and query optimization.</li>
+              <li>Exposure to secure engineering practices using Fortify, Burp Suite, and secure API design principles.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Skills</h2>
+          <p>A focused stack across backend development, frontend fundamentals, databases, DevOps, and security.</p>
+        </div>
+        <div class="skill-groups">
+          <article class="skill-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>Languages & Frontend</h3>
+                <p>Programming languages, frontend tools, and UI foundations.</p>
+              </div>
+              <span>01</span>
+            </div>
+            <div class="tag-list">
+              <span class="tag">C#</span>
+              <span class="tag">Go</span>
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+              <span class="tag">C</span>
+              <span class="tag">React</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+          </article>
+          <article class="skill-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>Backend & Databases</h3>
+                <p>API development, services, data modeling, and system design.</p>
+              </div>
+              <span>02</span>
+            </div>
+            <div class="tag-list">
+              <span class="tag">ASP.NET Core</span>
+              <span class="tag">.NET 10</span>
+              <span class="tag">RESTful API</span>
+              <span class="tag">OOPs</span>
+              <span class="tag">Windows Services</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Schema Design</span>
+              <span class="tag">Query Optimization</span>
+            </div>
+          </article>
+          <article class="skill-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>Tools, DevOps & Security</h3>
+                <p>Delivery tooling, deployment workflow, and application security practices.</p>
+              </div>
+              <span>03</span>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Git</span>
+              <span class="tag">TFS</span>
+              <span class="tag">Jira</span>
+              <span class="tag">Postman</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Ubuntu</span>
+              <span class="tag">Kali</span>
+              <span class="tag">Bash Scripting</span>
+              <span class="tag">Fortify (SAST)</span>
+              <span class="tag">Burp Suite</span>
+              <span class="tag">Secure API Design</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Projects</h2>
+          <p>Selected work spanning enterprise backend systems and academic machine learning projects.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card glass-card reveal">
+            <div class="project-top">
+              <div class="project-icon">[]</div>
+              <span class="tag">Enterprise</span>
+            </div>
+            <div>
+              <h3>Snappy Alarm Control Panel</h3>
+              <p>Built production-grade backend services for a live UAE security platform that integrated IoT alarm sensors with a web control panel, delivering real-time notifications to monitoring stations and clients.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">ASP.NET Core</span>
+              <span class="tag">.NET 10</span>
+              <span class="tag">C#</span>
+              <span class="tag">React</span>
+              <span class="tag">REST API</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Bash</span>
+            </div>
+          </article>
+          <article class="project-card glass-card reveal">
+            <div class="project-top">
+              <div class="project-icon">/\\</div>
+              <span class="tag">Enterprise</span>
+            </div>
+            <div>
+              <h3>Xenox Books - UAE E-Invoicing</h3>
+              <p>Developed a Windows EXE agent using .NET 10 and QuickBooks SDK to automate invoice data extraction and storage for UAE e-invoicing compliance, supported by a watchdog service and Go-based sync workflow.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">.NET 10</span>
+              <span class="tag">C#</span>
+              <span class="tag">Go</span>
+              <span class="tag">QuickBooks SDK</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Windows Service</span>
+            </div>
+          </article>
+          <article class="project-card glass-card reveal">
+            <div class="project-top">
+              <div class="project-icon">*</div>
+              <span class="tag">Academic</span>
+            </div>
+            <div>
+              <h3>Botnet Attack Detection System</h3>
+              <p>Built a network intrusion detection tool using LSTM and CNN models to classify botnet traffic anomalies, achieving 95% accuracy and 92% recall.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">LSTM</span>
+              <span class="tag">CNN</span>
+              <span class="tag">Machine Learning</span>
+            </div>
+          </article>
+          <article class="project-card glass-card reveal">
+            <div class="project-top">
+              <div class="project-icon">CV</div>
+              <span class="tag">Academic</span>
+            </div>
+            <div>
+              <h3>Traffic Sign Detection System</h3>
+              <p>Developed a real-time detection pipeline using PyTorch and OpenCV for traffic sign classification under variable lighting and weather conditions.</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Experience</h2>
+          <p>Hands-on backend development experience delivering production systems for live client products.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <article class="timeline-card glass-card">
+              <div class="timeline-meta">May 2025 - Present</div>
+              <h3>Software Developer</h3>
+              <div class="meta-line">
+                <span>Sardonyx Technologies</span>
+                <span>Thanjavur, India</span>
+              </div>
+              <p>Working on enterprise backend products for UAE-based clients, with a focus on scalable APIs, Windows Services, Linux deployments, database schema design, third-party integrations, and application security.</p>
+            </article>
+          </div>
+          <div class="timeline-item reveal">
+            <article class="timeline-card glass-card">
+              <div class="timeline-meta">Project Highlight</div>
+              <h3>Snappy Alarm Control Panel</h3>
+              <div class="meta-line">
+                <span>Enterprise Security Platform</span>
+                <span>UAE Client Delivery</span>
+              </div>
+              <p>Built RESTful APIs for auto arm/disarm workflows, high-frequency alert dispatch, and alarm event logging. Also automated Linux deployments using Bash and supported production security reviews with Fortify and Burp Suite.</p>
+            </article>
+          </div>
+          <div class="timeline-item reveal">
+            <article class="timeline-card glass-card">
+              <div class="timeline-meta">Project Highlight</div>
+              <h3>Xenox Books - UAE E-Invoicing</h3>
+              <div class="meta-line">
+                <span>Enterprise Automation Platform</span>
+                <span>UAE Compliance Workflow</span>
+              </div>
+              <p>Built a .NET-based agent for QuickBooks invoice extraction, implemented a watchdog Windows Service for reliability, containerized application components with Docker, and designed APIs and schema flows to sync invoice records into the web platform via Go microservices.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Education</h2>
+          <p>Academic background in computer science with strong foundational performance across school and college.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>B.E. Computer Science and Engineering</h3>
+                <p>IFET College of Engineering, Villupuram</p>
+              </div>
+              <span>2020 - 2024</span>
+            </div>
+            <p>Graduated with a CGPA of 7.8 / 10 and built academic projects in machine learning, computer vision, and network security.</p>
+          </article>
+          <article class="education-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>Schooling</h3>
+                <p>V.M. Hr Sec School, Thanjavur and R.V.H.S School, Perambalur</p>
+              </div>
+              <span>2018 - 2020</span>
+            </div>
+            <p>Completed HSC in 2020 with 66% and SSLC in 2018 with 84%.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Certifications</h2>
+          <p>Certifications across networking, software development, Python, SQL, and machine learning.</p>
+        </div>
+        <div class="cert-grid">
+          <article class="cert-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>CCNA v7: Introduction to Networks</h3>
+                <p>Cisco</p>
+              </div>
+              <span>Certification</span>
+            </div>
+            <p>Also completed Introduction to Packet Tracer, strengthening networking and infrastructure fundamentals.</p>
+          </article>
+          <article class="cert-card glass-card reveal">
+            <div class="card-title-row">
+              <div>
+                <h3>Java Full Stack Development</h3>
+                <p>Wipro</p>
+              </div>
+              <span>Certification</span>
+            </div>
+            <p>Additional certifications include HackerRank Python Basic & Intermediate, SkillRack Structured Query Language (SQL), and GUVI Python for Machine Learning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Contact</h2>
+          <p>Available for software development opportunities, backend engineering roles, and collaborative product work.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card glass-card reveal">
+            <h3>Let's Build Something Great</h3>
+            <p>I enjoy solving practical backend problems and building reliable systems that teams can trust. If you have an opportunity, project, or idea to discuss, feel free to reach out.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-icon">@</div>
+                <div>
+                  <strong>Email</strong>
+                  <p>sanjaypalanisamy862@gmail.com</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">#</div>
+                <div>
+                  <strong>Location / Phone</strong>
+                  <p>Thanjavur, India / +91 93615 91749</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">></div>
+                <div>
+                  <strong>Profiles</strong>
+                  <p>LinkedIn / GitHub / LeetCode / Portfolio</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card glass-card reveal">
+            <h3>Quick Message</h3>
+            <form class="contact-form">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="your@email.com" />
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" rows="6" placeholder="Tell me about your idea..."></textarea>
+              </div>
+              <button class="button button-primary" type="button" onclick="window.location.href='mailto:sanjaypalanisamy862@gmail.com?subject=Portfolio%20Inquiry'">Send Message</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Sanjay P | Software Developer | Backend | .NET | Full Stack</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">^</button>
+
+  <script>
+    const typewriterEl = document.getElementById("typewriter");
+    const typewriterWords = [
+      "Software Developer",
+      "Backend Engineer",
+      ".NET Developer",
+      "Full Stack Builder"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function runTypewriter() {
+      const currentWord = typewriterWords[wordIndex];
+      typewriterEl.textContent = currentWord.slice(0, charIndex);
+
+      if (!isDeleting && charIndex < currentWord.length) {
+        charIndex += 1;
+        setTimeout(runTypewriter, 95);
+        return;
+      }
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        isDeleting = true;
+        setTimeout(runTypewriter, 1500);
+        return;
+      }
+
+      if (isDeleting && charIndex > 0) {
+        charIndex -= 1;
+        setTimeout(runTypewriter, 55);
+        return;
+      }
+
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % typewriterWords.length;
+      setTimeout(runTypewriter, 300);
+    }
+
+    runTypewriter();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.14,
+      rootMargin: "0px 0px -40px 0px"
+    });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const navbar = document.getElementById("navbar");
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sections = [...document.querySelectorAll("main section[id]")];
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+      progressBar.style.width = progress + "%";
+      navbar.classList.toggle("scrolled", scrollTop > 24);
+      backToTop.classList.toggle("visible", scrollTop > 500);
+
+      const offset = scrollTop + 140;
+      let currentId = sections[0] ? sections[0].id : "";
+
+      sections.forEach((section) => {
+        if (offset >= section.offsetTop) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === "#" + currentId;
+        link.classList.toggle("active", isActive);
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("load", updateScrollUI);
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasWidth = parent.clientWidth;
+      canvasHeight = parent.clientHeight;
+      canvas.width = canvasWidth * dpr;
+      canvas.height = canvasHeight * dpr;
+      canvas.style.width = canvasWidth + "px";
+      canvas.style.height = canvasHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+    }
+
+    function createParticles() {
+      const count = Math.max(24, Math.floor(canvasWidth / 32));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+        radius: Math.random() * 2.2 + 1,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.55 + 0.15
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const particle = particles[i];
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < -10) particle.x = canvasWidth + 10;
+        if (particle.x > canvasWidth + 10) particle.x = -10;
+        if (particle.y < -10) particle.y = canvasHeight + 10;
+        if (particle.y > canvasHeight + 10) particle.y = -10;
+
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(123, 178, 255, " + particle.alpha + ")";
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = "rgba(79, 142, 247, 0.55)";
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const other = particles[j];
+          const dx = particle.x - other.x;
+          const dy = particle.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 110) {
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(79, 142, 247, " + (0.12 - distance / 1000) + ")";
+            ctx.lineWidth = 1;
+            ctx.shadowBlur = 0;
+            ctx.moveTo(particle.x, particle.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    drawParticles();
+    window.addEventListener("resize", resizeCanvas);
+  </script>
+</body>
+</html>
